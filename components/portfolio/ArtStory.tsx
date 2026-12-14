@@ -36,7 +36,7 @@ export default function ArtStory() {
         />
         <div className="story">
           <h2 id="artTitle">
-            The bridge <em>in Recife.</em>
+            Where it <em>all began.</em>
           </h2>
           <p>
             I started in statistics at UFPE. That’s the dotted curve on the
@@ -45,8 +45,10 @@ export default function ArtStory() {
           </p>
           <p>
             Above the rooftops, the dots connect again. They’re the agents and
-            services I work with today. Recife is where these parts of my story
-            meet.
+            services I work with today.
+          </p>
+          <p>
+            I was born in Recife, so I chose its skyline to tell my story.
           </p>
         </div>
       </dialog>
