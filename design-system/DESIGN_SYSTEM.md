@@ -1,5 +1,7 @@
 # Design System — Victor Amarante
 
+> Historical reference for the previous portfolio. The current visual design is maintained in [app/globals.css](../app/globals.css) and [components/portfolio](../components/portfolio).
+
 > **Visual direction:** Premium Minimalist Technology · Spatial Computing · Soft Glassmorphism · Enterprise AI Aesthetic
 >
 > **Scope:** Personal website and professional portfolio. This document defines the visual language, design tokens, component standards, responsive behavior, accessibility and implementation guidelines.

@@ -10,3 +10,8 @@ node_modules/
 out/
 next-env.d.ts
 *.tsbuildinfo
+
+# Local design handoff and offline preview
+/.local/
+/amarante-codex/
+/preview/

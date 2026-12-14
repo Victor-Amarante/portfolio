@@ -38,6 +38,8 @@
   "exclude": [
     "node_modules",
     "out",
+    ".local",
+    "preview",
     "*.aura.build"
   ]
 }
