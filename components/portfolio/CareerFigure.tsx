@@ -44,7 +44,7 @@ const ease = (t: number) => t * t * (3 - 2 * t);
 
 export default function CareerFigure() {
   const figure = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(2);
   useEffect(() => {
     const pinned = figure.current!.parentElement!;
     const roles = Array.from(pinned.parentElement!.querySelectorAll("article"));
@@ -64,9 +64,9 @@ export default function CareerFigure() {
       roles.forEach((el, i) =>
         el.classList.toggle("active", i === Math.round(t)),
       );
-      // Hold the bridge through the middle role before the nodes spread out.
-      const value =
-        ease(clamp((t - 1.01) / 0.96)) + ease(clamp((t - 2.45) / 1.25));
+      // Newest first: network for Getronics and Amigo, bridge for the
+      // engineering roles, then the probability curve at Fisher.
+      const value = ease(clamp(2 - t)) + ease(clamp(4 - t));
       const next = reduced ? Math.round(value) : value;
       if (Math.abs(next - last) >= 0.0003) {
         setProgress(next);
@@ -98,7 +98,7 @@ export default function CareerFigure() {
         id="morph"
         viewBox="0 0 480 210"
         role="img"
-        aria-label="A probability curve becomes a bridge and then a network as the timeline advances."
+        aria-label="A network becomes a bridge and then a probability curve as the timeline moves back in time."
       >
         <g stroke="var(--rule)" strokeWidth=".9" opacity={1 - graph * 0.8}>
           {[30, 60, 90, 120, 150, 180].map((y) => (
