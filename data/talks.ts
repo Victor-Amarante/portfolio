@@ -70,10 +70,10 @@ export const TALK_ROWS: Talk[][] = [
     {
       slug: "ai-governance",
       ar: 0.75,
-      widths: [700, 1200],
+      widths: [525, 1200],
       size: [1200, 1600],
       sizes: PORTRAIT_SIZES,
-      alt: "Slide reading Legislação — LGPD, EU AI Act during a talk on AI regulation",
+      alt: "Slide on Brazil’s LGPD and the EU AI Act during a talk on AI regulation",
       kicker: "Talk",
       title: "AI under the law",
       desc: "LGPD and the EU AI Act — what regulation actually asks of the people shipping models, not the version in the headlines.",
@@ -81,7 +81,7 @@ export const TALK_ROWS: Talk[][] = [
     {
       slug: "fine-tuning-workshop",
       ar: 0.75,
-      widths: [700, 1200],
+      widths: [525, 1200],
       size: [1200, 1600],
       sizes: PORTRAIT_SIZES,
       alt: "Victor teaching a small class in front of a slide about model training",
@@ -92,7 +92,7 @@ export const TALK_ROWS: Talk[][] = [
     {
       slug: "hands-on-lab",
       ar: 0.75,
-      widths: [700, 1200],
+      widths: [525, 1200],
       size: [1200, 1600],
       sizes: PORTRAIT_SIZES,
       alt: "Victor pointing at a projected screen showing clustering notes beside a running FastAPI server",
@@ -103,7 +103,7 @@ export const TALK_ROWS: Talk[][] = [
     {
       slug: "google-cloud",
       ar: 0.75,
-      widths: [700, 1200],
+      widths: [525, 1200],
       size: [1200, 1600],
       sizes: PORTRAIT_SIZES,
       alt: "Victor standing beside a Google Cloud logo sculpture at an event",

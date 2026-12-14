@@ -1,15 +1,13 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/sections/Hero";
-import Now from "@/components/sections/Now";
-import About from "@/components/sections/About";
-import Expertise from "@/components/sections/Expertise";
-import Philosophy from "@/components/sections/Philosophy";
-import Experience from "@/components/sections/Experience";
-import Projects from "@/components/sections/Projects";
-import Speaking from "@/components/sections/Speaking";
-import Consensus from "@/components/sections/Consensus";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/sections/Footer";
+import Symbols from "@/components/portfolio/Symbols";
+import Header from "@/components/portfolio/Header";
+import Hero from "@/components/portfolio/Hero";
+import About from "@/components/portfolio/About";
+import Experience from "@/components/portfolio/Experience";
+import Projects from "@/components/portfolio/Projects";
+import Speaking from "@/components/portfolio/Speaking";
+import Contact from "@/components/portfolio/Contact";
+import Footer from "@/components/portfolio/Footer";
+
 import { CONTACT } from "@/data/contact";
 
 // structured Person data: public title and verified links only
@@ -20,7 +18,11 @@ const PERSON_LD = {
   jobTitle: "Senior Software Engineer, AI",
   url: CONTACT.site,
   sameAs: [CONTACT.linkedin, CONTACT.github],
-  address: { "@type": "PostalAddress", addressLocality: "Recife", addressCountry: "BR" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Recife",
+    addressCountry: "BR",
+  },
   knowsAbout: [
     "Artificial Intelligence",
     "Machine Learning",
@@ -34,21 +36,21 @@ const PERSON_LD = {
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }} />
-      <a className="skip-link" href="#main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
+      />
+      <Symbols />
+      <a className="skip" href="#main">
         Skip to content
       </a>
-      <Nav />
-      <main id="main">
+      <Header />
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Now />
         <About />
-        <Expertise />
-        <Philosophy />
         <Experience />
         <Projects />
         <Speaking />
-        <Consensus />
         <Contact />
       </main>
       <Footer />

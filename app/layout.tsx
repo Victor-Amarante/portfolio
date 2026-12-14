@@ -1,51 +1,61 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { CONTACT } from "@/data/contact";
+import { asset } from "@/lib/asset";
 import "./globals.css";
 
-// only the weights the design system uses: 400 body, 500 labels, 600 headings
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-});
-
-const TITLE = "Victor Amarante | Senior Software Engineer, AI";
-const DESCRIPTION =
-  "Senior Software Engineer specializing in AI and machine learning, with expertise in software architecture, backend engineering, distributed systems and agentic AI.";
+const title = "Victor Amarante — Senior Software Engineer, AI";
+const description =
+  "Victor Amarante, a senior software engineer in Recife, Brazil. Selected work in production AI, distributed systems, applied research and teaching.";
+const image = new URL(asset("assets/recife.webp"), CONTACT.site).href;
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title,
+  description,
+  alternates: { canonical: CONTACT.site },
   openGraph: {
     type: "profile",
-    title: TITLE,
-    description: DESCRIPTION,
+    title,
+    description,
     url: CONTACT.site,
     siteName: "Victor Amarante",
     locale: "en_US",
     firstName: "Victor",
     lastName: "Amarante",
+    images: [
+      {
+        url: image,
+        width: 1774,
+        height: 887,
+        alt: "The bridge in Recife at sunset",
+      },
+    ],
   },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f9fe",
+  themeColor: "#faf5ea",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// Respect an explicit choice from either version before the first paint.
+const initTheme = `try {
+  const night = localStorage.getItem("va-night");
+  if (night === "true" || (night === null && localStorage.getItem("va-theme") === "dark"))
+    document.documentElement.dataset.theme = "night";
+} catch {}`;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    // the inline script sets data-theme / class="js" before hydration, hence the warning suppression
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* set the theme before first paint so there's no flash of the wrong one */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
       </head>
-      <body>{children}</body>
+      <body id="top">{children}</body>
     </html>
   );
 }
