@@ -1,6 +1,6 @@
 // Next copies all of public/ into the Pages artifact, including original camera
 // files. Filter only the generated out/assets tree. Leave the sources intact.
-import { readdir, rm, copyFile, readFile } from "node:fs/promises";
+import { readdir, rm, copyFile, readFile, mkdir } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
 
 const approved = new Set([
@@ -13,17 +13,13 @@ const approved = new Set([
   "license-dm-sans.txt",
   "license-fraunces.txt",
 ]);
-for (const name of [
-  "ai-governance",
-  "ai-timeline",
-  "fine-tuning-workshop",
-  "google-cloud",
-  "hands-on-lab",
-  "ligia-ufpe",
-  "llm-lecture",
-]) {
+const photos = JSON.parse(
+  await readFile(new URL("../data/talks.json", import.meta.url), "utf8"),
+);
+for (const { slug } of photos) {
+  if (!/^[a-z0-9-]+$/.test(slug)) throw Error(`Invalid photo slug: ${slug}`);
   for (const size of ["sm", "lg"])
-    approved.add(`img/talks/${name}-${size}.webp`);
+    approved.add(`img/talks/${slug}-${size}.webp`);
 }
 
 const root = "out/assets";
@@ -52,6 +48,7 @@ for (const path of approved) {
 }
 
 // Keep the previous English download URL pointing to the current résumé.
+await mkdir(join(root, "curriculum"), { recursive: true });
 await copyFile(
   join(root, "Victor-Amarante.pdf"),
   join(root, "curriculum/CV_VictorAmarante_EN.pdf"),

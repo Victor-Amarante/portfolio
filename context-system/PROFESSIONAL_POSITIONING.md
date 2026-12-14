@@ -8,7 +8,7 @@
 >
 > **Differentiator:** Strong foundations in statistics, probability, machine learning and deep learning, combined with hands-on software engineering and architectural decision-making.
 >
-> **Scope:** Personal website, portfolio, professional biography, project case studies and LinkedIn alignment. This document is a content and positioning specification, complementary to `DESIGN_SYSTEM_UPDATED.md`.
+> **Scope:** Personal website, portfolio, professional biography, project case studies and LinkedIn alignment. This document is a content and positioning specification, complementary to the [portfolio implementation guide](../README.md).
 
 ## 1. Professional identity
 
@@ -239,7 +239,7 @@ Recommended showcases: Amigo Flow (production agentic AI and measurable impact);
 
 ## 9. Website content architecture
 
-Follow the visual standards in `DESIGN_SYSTEM_UPDATED.md`. This document governs content and positioning, not a mandatory layout or framework migration.
+Follow the current [portfolio styles](../app/globals.css). This document governs content and positioning, not a mandatory layout or framework migration.
 
 | Section | Communication objective |
 | --- | --- |

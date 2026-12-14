@@ -1,10 +1,12 @@
 "use client";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { TALK_ROWS, talkSrc } from "@/data/talks";
+import photos from "@/data/talks.json";
+import { asset } from "@/lib/asset";
 import { closeOnBackdrop } from "./dialog";
 
-const photos = TALK_ROWS.flat();
+const talkSrc = (slug: string, size: "sm" | "lg") =>
+  asset(`assets/img/talks/${slug}-${size}.webp`);
 
 export default function PhotoArchive() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,7 +48,7 @@ export default function PhotoArchive() {
           <>
             <figure aria-live="polite" aria-atomic="true">
               <img
-                src={talkSrc(photo.slug, "lg", "webp")}
+                src={talkSrc(photo.slug, "lg")}
                 alt={photo.alt}
                 onTouchStart={(e) => {
                   start.current =
@@ -82,7 +84,7 @@ export default function PhotoArchive() {
                   aria-pressed={index === i}
                   onClick={() => setIndex(i)}
                 >
-                  <img src={talkSrc(p.slug, "sm", "webp")} alt="" />
+                  <img src={talkSrc(p.slug, "sm")} alt="" />
                 </button>
               ))}
               <button aria-label="Next photo" onClick={() => step(1)}>
