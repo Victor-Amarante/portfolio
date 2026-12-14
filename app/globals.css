@@ -587,24 +587,27 @@ small {
   background: #071e26;
 }
 .projects {
+  container-type: inline-size;
   margin-top: 56px;
   border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
 }
 .projects details,
 .sessions details {
   border-bottom: 1px solid var(--rule);
 }
-.projects summary,
+.projects > details > summary,
 .case {
   display: grid;
-  grid-template-columns: 30% 1fr 32px;
+  grid-template-columns: 30% minmax(0, 1fr) 32px;
   gap: 12px;
 }
-.projects summary {
+.projects > details > summary {
   padding: 30px 0;
 }
 .projects h3 {
   font-size: clamp(1.8rem, 2.68vw, 3.2rem);
+  font-size: clamp(1.8rem, 3.15cqi, 3.2rem);
 }
 .projects .plus {
   justify-self: end;
@@ -618,7 +621,9 @@ small {
   max-width: 66ch;
 }
 .mark {
-  font: 400 3.55vw/1.2 var(--serif);
+  /* Scale with the capped projects grid, including when zooming out. */
+  font: 400 clamp(1.625rem, 3.55vw, 3.8rem)/1.2 var(--serif);
+  font-size: clamp(1.625rem, 4.17cqi, 3.8rem);
   letter-spacing: -0.06em;
 }
 .mark small {
@@ -1007,8 +1012,8 @@ body:has(dialog[open]) {
   .projects {
     margin-top: 30px;
   }
-  .projects summary {
-    grid-template-columns: 1fr 28px;
+  .projects > details > summary {
+    grid-template-columns: minmax(0, 1fr) 28px;
     gap: 5px;
     padding: 21px 0;
   }
@@ -1025,7 +1030,18 @@ body:has(dialog[open]) {
     padding-bottom: 28px;
   }
   .mark {
-    display: none;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 1.35rem;
+    font-size: clamp(1.35rem, 6cqi, 1.7rem);
+  }
+  .mark small {
+    margin: 0;
+    padding: 0;
+    font-size: 0.76rem;
   }
   .case p,
   .teaching p,
@@ -1124,6 +1140,7 @@ blockquote {
 }
 #steps {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
   border-bottom: 1px solid var(--rule);
