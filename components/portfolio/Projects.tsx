@@ -8,7 +8,39 @@ export default function Projects() {
           Selected <em>work.</em>
         </h2>
         <div className="projects">
-          <details id="work-amigo-flow" open>
+          <details id="work-card-services" open>
+            <summary>
+              <span className="domain">Banking</span>
+              <h3>Card services assistant</h3>
+              <span className="plus"></span>
+            </summary>
+            <div className="case">
+              <div className="mark">
+                AppBB<small>Getronics · Banco do Brasil</small>
+              </div>
+              <div>
+                <p>
+                  One customer request can cross several banking services. I
+                  designed the architecture for an orchestrator and specialist
+                  agents that run as independent microservices, integrating with
+                  bank systems through REST, MCP and A2A.
+                </p>
+                <p>
+                  I use distributed tracing to find where a request slows down
+                  or fails. That lets the team weigh the cost of an extra model
+                  call against the quality of the response.
+                </p>
+                <a
+                  href="https://www.bb.com.br/site/"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Banco do Brasil
+                </a>
+              </div>
+            </div>
+          </details>
+          <details id="work-amigo-flow">
             <summary>
               <span className="domain">Healthcare</span>
               <h3>Amigo Flow</h3>
@@ -39,38 +71,6 @@ export default function Projects() {
                   See Amigo Flow
                 </a>
                 <Demo />
-              </div>
-            </div>
-          </details>
-          <details id="work-card-services">
-            <summary>
-              <span className="domain">Banking</span>
-              <h3>Card services assistant</h3>
-              <span className="plus"></span>
-            </summary>
-            <div className="case">
-              <div className="mark">
-                AppBB<small>Getronics · Banco do Brasil</small>
-              </div>
-              <div>
-                <p>
-                  One customer request can cross several banking services. I
-                  designed the architecture for an orchestrator and specialist
-                  agents that run as independent microservices, integrating with
-                  bank systems through REST, MCP and A2A.
-                </p>
-                <p>
-                  I use distributed tracing to find where a request slows down
-                  or fails. That lets the team weigh the cost of an extra model
-                  call against the quality of the response.
-                </p>
-                <a
-                  href="https://www.bb.com.br/site/"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Banco do Brasil
-                </a>
               </div>
             </div>
           </details>
