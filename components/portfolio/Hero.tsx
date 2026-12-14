@@ -37,7 +37,7 @@ export default function Hero() {
           Victor Amarante<span>.</span>
         </h1>
         <p>
-          I build AI systems for banking and healthcare. <br className="wide" />
+          I build reliable, high-performance AI systems. <br className="wide" />
           Currently at <strong>Getronics</strong>, working with{" "}
           <strong>Banco do Brasil</strong>.
         </p>
