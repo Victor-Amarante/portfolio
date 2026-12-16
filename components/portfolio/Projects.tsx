@@ -74,6 +74,71 @@ export default function Projects() {
               </div>
             </div>
           </details>
+          <details id="work-synthetic-personas">
+            <summary>
+              <span className="domain">Research</span>
+              <h3>Synthetic personas in online surveys</h3>
+              <span className="plus"></span>
+            </summary>
+            <div className="case">
+              <div className="mark">
+                4 rounds<small>CIn · UFPE · 2026</small>
+              </div>
+              <div>
+                <p>
+                  Can you spot an AI from a few short survey answers? I built{" "}
+                  <i lang="pt-BR">Caça ao Respondente Sintético</i>, a browser
+                  game where students write questions to trip up AI agents.
+                  Students and agents take the same survey, then students judge
+                  each anonymous set of answers as human or AI.
+                </p>
+                <p>
+                  In the first round, polished writing gave the agents away. I
+                  switched language models and gave each software developer
+                  persona a distinct texting style. In the final round, five
+                  players got 18 of 40 judgments right (45%). Random guessing
+                  would average 50%.
+                </p>
+                <a
+                  href="https://caca-respondente.onrender.com/"
+                  hrefLang="pt-BR"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Play with a group (PT-BR)
+                </a>
+                <details className="demo study">
+                  <summary>
+                    Draft paper summary<span className="plus"></span>
+                  </summary>
+                  <cite lang="pt-BR">O Custo de Parecer Humano</cite>
+                  <p>
+                    I knew the prompts, so I also analyzed the last two rounds
+                    without my votes. The other players were more likely to
+                    flag a human as AI than to identify an actual agent.
+                  </p>
+                  <figure>
+                    <figcaption>
+                      Share of judgments marked “AI” by respondent type
+                    </figcaption>
+                    <div>
+                      AI agents <span>4 of 22 (18%)</span>
+                      <meter min="0" max="22" value="4" aria-hidden="true" />
+                    </div>
+                    <div>
+                      Humans <span>9 of 20 (45%)</span>
+                      <meter min="0" max="20" value="9" aria-hidden="true" />
+                    </div>
+                  </figure>
+                  <p>
+                    In this small classroom study, even a joke or a hesitant
+                    reply made some players suspect AI. A survey researcher
+                    using those same cues could discard genuine responses.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </details>
           <details id="work-zup-sdd">
             <summary>
               <span className="domain">Research</span>
