@@ -1133,6 +1133,47 @@ body:has(dialog[open]) {
 .demo small {
   color: var(--prose);
 }
+.study[open] {
+  padding-bottom: 1.4rem;
+}
+.study cite {
+  display: block;
+  margin-bottom: 0.75rem;
+  font: italic clamp(1.45rem, 2vw, 2.3rem)/1.28 var(--serif);
+}
+.study figure {
+  margin-block: 1.4rem;
+}
+.study figcaption {
+  color: var(--prose);
+}
+.study figure div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+.study figure span {
+  font-family: var(--code);
+}
+.study meter {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 0.5rem;
+  appearance: none;
+  background: var(--rule);
+  border: 0;
+}
+.study meter::-webkit-meter-bar {
+  background: transparent;
+  border: 0;
+}
+.study meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+.study meter::-moz-meter-bar {
+  background: var(--accent);
+}
 blockquote {
   margin: 0.9rem 0 1.7rem;
   max-width: 26em;
