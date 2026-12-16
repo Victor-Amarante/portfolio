@@ -29,8 +29,20 @@ Use Node.js 22 and run `npm ci` on a fresh checkout. Start the site with
 To add a speaking photo, add one entry to `data/talks.json` and two WebP files
 named `<slug>-sm.webp` and `<slug>-lg.webp` to `public/assets/img/talks/`.
 The gallery and the export script use the same list. Strip EXIF and XMP before
-adding images. The résumé is `public/assets/Victor-Amarante.pdf`. The build
-also creates a copy at the previous English download URL.
+adding images.
+
+## Résumé
+
+Keep the LaTeX project in the ignored `curriculo/` folder. Running
+`npm run dev` or `npm run build` copies `curriculo/Victor-Amarante.pdf`
+to `public/assets/Victor-Amarante.pdf` when it changes. To sync just the
+PDF, run `node scripts/sync-resume.mjs`.
+
+Commit the updated public PDF with the site. GitHub Pages uses that copy
+when the local folder is absent and also serves it at the previous English
+download URL.
+
+## Deployment
 
 Only files intended for visitors belong in `public/`. Local design references,
 original photos and retired components can be stored under `.local/`, which

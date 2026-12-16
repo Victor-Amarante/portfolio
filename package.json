@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/sync-resume.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/sync-resume.mjs",
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "postbuild": "node scripts/export-assets.mjs"

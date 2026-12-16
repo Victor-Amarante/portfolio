@@ -11,6 +11,9 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
+# Local LaTeX sources and build files
+/curriculo/
+
 # Local design handoff and offline preview
 /.local/
 /amarante-codex/
